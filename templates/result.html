@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Prediction Result -->
+        <div class="card mb-4">
+            <div class="card-header text-center">
+                <h3 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Prediction Result
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    {% if prediction == "Approved" %}
+                        <div class="prediction-approved p-4 rounded">
+                            <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                            <h2 class="text-success mt-3 mb-2">🎉 Loan Approved!</h2>
+                            <p class="lead mb-3">Congratulations! Your loan application has been approved.</p>
+                            <div class="alert alert-success">
+                                <strong>Confidence Level:</strong> {{ confidence }}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="prediction-rejected p-4 rounded">
+                            <i class="fas fa-times-circle text-danger" style="font-size: 4rem;"></i>
+                            <h2 class="text-danger mt-3 mb-2">❌ Loan Not Approved</h2>
+                            <p class="lead mb-3">Unfortunately, your loan application was not approved at this time.</p>
+                            <div class="alert alert-danger">
+                                <strong>Confidence Level:</strong> {{ confidence }}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Probability Bar -->
+                <div class="mb-4">
+                    <h5 class="text-center mb-3">Approval Probability</h5>
+                    <div class="progress" style="height: 30px;">
+                        <div class="progress-bar {% if prediction == 'Approved' %}bg-success{% else %}bg-danger{% endif %}" 
+                             role="progressbar" 
+                             style="width: {{ (probability * 100) | round(1) }}%"
+                             aria-valuenow="{{ (probability * 100) | round(1) }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                            {{ (probability * 100) | round(1) }}%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Information -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-info-circle me-2"></i>What This Means
+                        </h5>
+                        {% if prediction == "Approved" %}
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Your profile meets the approval criteria</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Financial indicators are positive</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Credit history is satisfactory</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Income-to-debt ratio is acceptable</li>
+                            </ul>
+                        {% else %}
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Some criteria may need improvement</li>
+                                <li class="mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Consider improving credit score</li>
+                                <li class="mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Income may need to be higher</li>
+                                <li class="mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Loan amount might be too high</li>
+                            </ul>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-lightbulb me-2"></i>Recommendations
+                        </h5>
+                        {% if prediction == "Approved" %}
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-arrow-up text-success me-2"></i>Proceed with loan application</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-success me-2"></i>Gather required documents</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-success me-2"></i>Contact your bank for next steps</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-success me-2"></i>Maintain good credit habits</li>
+                            </ul>
+                        {% else %}
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-arrow-up text-info me-2"></i>Improve your credit score</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-info me-2"></i>Increase your income</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-info me-2"></i>Reduce existing debt</li>
+                                <li class="mb-2"><i class="fas fa-arrow-up text-info me-2"></i>Consider a smaller loan amount</li>
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Summary -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-clipboard-list me-2"></i>Application Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                                         <div class="col-md-6">
+                         <h6 class="text-primary mb-3">Personal Information</h6>
+                         <table class="table table-sm">
+                             <tr><td><strong>Dependents:</strong></td><td>{{ input_data[' no_of_dependents'] }}</td></tr>
+                             <tr><td><strong>Education:</strong></td><td>{{ input_data[' education'] }}</td></tr>
+                             <tr><td><strong>Self Employed:</strong></td><td>{{ input_data[' self_employed'] }}</td></tr>
+                         </table>
+                     </div>
+                     <div class="col-md-6">
+                         <h6 class="text-primary mb-3">Financial Information</h6>
+                         <table class="table table-sm">
+                             <tr><td><strong>Annual Income:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' income_annum']) }}</td></tr>
+                             <tr><td><strong>Loan Amount:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' loan_amount']) }}</td></tr>
+                             <tr><td><strong>Loan Term:</strong></td><td>{{ input_data[' loan_term'] }} months</td></tr>
+                             <tr><td><strong>CIBIL Score:</strong></td><td>{{ input_data[' cibil_score'] }}</td></tr>
+                         </table>
+                     </div>
+                </div>
+                                 <div class="row mt-3">
+                     <div class="col-md-6">
+                         <h6 class="text-primary mb-3">Additional Details</h6>
+                         <table class="table table-sm">
+                             <tr><td><strong>Credit History:</strong></td><td>{{ "Good" if input_data[' cibil_score'] > 600 else "Poor" }}</td></tr>
+                             <tr><td><strong>Residential Assets:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' residential_assets_value']) }}</td></tr>
+                             <tr><td><strong>Commercial Assets:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' commercial_assets_value']) }}</td></tr>
+                         </table>
+                     </div>
+                     <div class="col-md-6">
+                         <h6 class="text-primary mb-3">Key Metrics</h6>
+                         <table class="table table-sm">
+                             <tr><td><strong>Monthly Income:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' income_annum'] / 12) }}</td></tr>
+                             <tr><td><strong>Income Ratio:</strong></td><td>{{ "{:.1%}".format(input_data[' loan_amount'] / input_data[' income_annum']) }}</td></tr>
+                             <tr><td><strong>Monthly Payment:</strong></td><td>₹{{ "{:,.0f}".format(input_data[' loan_amount'] / input_data[' loan_term']) }}</td></tr>
+                         </table>
+                     </div>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary me-3">
+                <i class="fas fa-arrow-left me-2"></i>New Prediction
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline-primary">
+                <i class="fas fa-info-circle me-2"></i>Learn More
+            </a>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="alert alert-info mt-4">
+            <h6 class="alert-heading">
+                <i class="fas fa-exclamation-triangle me-2"></i>Important Disclaimer
+            </h6>
+            <p class="mb-0">
+                This prediction is based on machine learning analysis and should be used for informational purposes only. 
+                Actual loan approval decisions are made by financial institutions based on their specific criteria and policies. 
+                Please consult with your bank or financial advisor for official loan applications.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add some animation to the result
+    document.addEventListener('DOMContentLoaded', function() {
+        const resultCard = document.querySelector('.prediction-approved, .prediction-rejected');
+        if (resultCard) {
+            resultCard.style.opacity = '0';
+            resultCard.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                resultCard.style.transition = 'all 0.6s ease';
+                resultCard.style.opacity = '1';
+                resultCard.style.transform = 'translateY(0)';
+            }, 100);
+        }
+        
+        // Animate progress bar
+        const progressBar = document.querySelector('.progress-bar');
+        if (progressBar) {
+            const targetWidth = progressBar.style.width;
+            progressBar.style.width = '0%';
+            
+            setTimeout(() => {
+                progressBar.style.transition = 'width 1s ease-in-out';
+                progressBar.style.width = targetWidth;
+            }, 500);
+        }
+    });
+</script>
+{% endblock %}

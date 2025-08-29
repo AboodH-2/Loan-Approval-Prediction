@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}About - Loan Approval Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Hero Section -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold gradient-text mb-3">
+                <i class="fas fa-info-circle me-3"></i>About the Project
+            </h1>
+            <p class="lead text-white">
+                Advanced machine learning solution for loan approval prediction
+            </p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-project-diagram me-2"></i>Project Overview
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    This project implements a comprehensive machine learning solution for predicting loan approval based on applicant characteristics and financial information.
+                </p>
+                <p>
+                    The system uses advanced algorithms to analyze various factors including income, credit history, education, employment status, and property area to provide accurate loan approval predictions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mx-auto mb-3">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h5 class="card-title">Machine Learning Models</h5>
+                        <p class="card-text">
+                            <strong>Logistic Regression:</strong> Linear model for binary classification<br>
+                            <strong>Decision Tree:</strong> Non-linear decision boundaries<br>
+                            <strong>Random Forest:</strong> Ensemble method for improved accuracy
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mx-auto mb-3">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h5 class="card-title">Imbalanced Data Handling</h5>
+                        <p class="card-text">
+                            <strong>SMOTE:</strong> Synthetic Minority Over-sampling Technique<br>
+                            <strong>Resampling:</strong> Balanced training data<br>
+                            <strong>Evaluation:</strong> Focus on precision, recall, and F1-score
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Stack -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-code me-2"></i>Technical Stack
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Backend & ML</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fab fa-python text-primary me-2"></i><strong>Python 3.8+</strong></li>
+                            <li class="mb-2"><i class="fas fa-flask text-primary me-2"></i><strong>Flask</strong> - Web Framework</li>
+                            <li class="mb-2"><i class="fas fa-chart-line text-primary me-2"></i><strong>Scikit-learn</strong> - ML Library</li>
+                            <li class="mb-2"><i class="fas fa-database text-primary me-2"></i><strong>Pandas & NumPy</strong> - Data Processing</li>
+                            <li class="mb-2"><i class="fas fa-balance-scale text-primary me-2"></i><strong>Imbalanced-learn</strong> - SMOTE</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Frontend & UI</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fab fa-html5 text-primary me-2"></i><strong>HTML5</strong> - Structure</li>
+                            <li class="mb-2"><i class="fab fa-css3-alt text-primary me-2"></i><strong>CSS3</strong> - Styling</li>
+                            <li class="mb-2"><i class="fab fa-js text-primary me-2"></i><strong>JavaScript</strong> - Interactivity</li>
+                            <li class="mb-2"><i class="fab fa-bootstrap text-primary me-2"></i><strong>Bootstrap 5</strong> - UI Framework</li>
+                            <li class="mb-2"><i class="fab fa-font-awesome text-primary me-2"></i><strong>Font Awesome</strong> - Icons</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dataset Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-database me-2"></i>Dataset Information
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Features</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-user text-primary me-2"></i><strong>Personal:</strong> Gender, Marital Status, Dependents</li>
+                            <li class="mb-2"><i class="fas fa-graduation-cap text-primary me-2"></i><strong>Education:</strong> Graduate/Not Graduate</li>
+                            <li class="mb-2"><i class="fas fa-briefcase text-primary me-2"></i><strong>Employment:</strong> Self-employed status</li>
+                            <li class="mb-2"><i class="fas fa-money-bill-wave text-primary me-2"></i><strong>Financial:</strong> Income, Loan amount, Term</li>
+                            <li class="mb-2"><i class="fas fa-credit-card text-primary me-2"></i><strong>Credit:</strong> Credit history</li>
+                            <li class="mb-2"><i class="fas fa-home text-primary me-2"></i><strong>Property:</strong> Area type (Urban/Semiurban/Rural)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Target Variable</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i><strong>Loan_Status:</strong> Approved (Y) / Not Approved (N)</li>
+                        </ul>
+                        
+                        <h5 class="text-primary mb-3 mt-4">Data Statistics</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-chart-bar text-primary me-2"></i><strong>Total Records:</strong> 4,271</li>
+                            <li class="mb-2"><i class="fas fa-columns text-primary me-2"></i><strong>Features:</strong> 12</li>
+                            <li class="mb-2"><i class="fas fa-percentage text-primary me-2"></i><strong>Missing Values:</strong> Handled with imputation</li>
+                            <li class="mb-2"><i class="fas fa-balance-scale text-primary me-2"></i><strong>Class Imbalance:</strong> Addressed with SMOTE</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Performance -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Model Performance
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto mb-3">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h5>Accuracy</h5>
+                            <p class="text-muted">Overall prediction accuracy</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto mb-3">
+                                <i class="fas fa-crosshairs"></i>
+                            </div>
+                            <h5>Precision</h5>
+                            <p class="text-muted">Accuracy of positive predictions</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto mb-3">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h5>Recall</h5>
+                            <p class="text-muted">Ability to find all positive cases</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto mb-3">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h5>F1-Score</h5>
+                            <p class="text-muted">Harmonic mean of precision and recall</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto mb-3">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <h5>AUC-ROC</h5>
+                            <p class="text-muted">Area under the ROC curve</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Structure -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-folder-tree me-2"></i>Project Structure
+                </h4>
+            </div>
+            <div class="card-body">
+                <pre class="bg-light p-3 rounded"><code>Loan-Approval-Prediction/
+├── app.py                 # Flask application
+├── train_model.py         # Model training script
+├── requirements.txt       # Python dependencies
+├── data/
+│   └── loan_approval_dataset.csv
+├── src/
+│   ├── __init__.py
+│   ├── data_preprocessing.py
+│   ├── model_training.py
+│   └── utils.py
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── result.html
+│   └── about.html
+├── models/               # Trained models (generated)
+└── results/              # Model results (generated)</code></pre>
+            </div>
+        </div>
+
+        <!-- Usage Instructions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-play-circle me-2"></i>How to Use
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Setup</h5>
+                        <ol>
+                            <li class="mb-2">Install dependencies: <code>pip install -r requirements.txt</code></li>
+                            <li class="mb-2">Train the model: <code>python train_model.py</code></li>
+                            <li class="mb-2">Run the app: <code>python app.py</code></li>
+                            <li class="mb-2">Open browser: <code>http://localhost:5000</code></li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">API Usage</h5>
+                        <p>Make POST requests to <code>/api/predict</code> with JSON data:</p>
+                        <pre class="bg-light p-2 rounded small"><code>{
+  "Gender": "Male",
+  "Married": "Yes",
+  "Dependents": "0",
+  "Education": "Graduate",
+  "Self_Employed": "No",
+  "ApplicantIncome": 50000,
+  "CoapplicantIncome": 20000,
+  "LoanAmount": 300000,
+  "Loan_Amount_Term": 360,
+  "Credit_History": 1.0,
+  "Property_Area": "Urban"
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact & Links -->
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary me-3">
+                <i class="fas fa-home me-2"></i>Back to Home
+            </a>
+            <a href="https://github.com" class="btn btn-outline-primary" target="_blank">
+                <i class="fab fa-github me-2"></i>View on GitHub
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
