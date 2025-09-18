@@ -20,6 +20,26 @@ A machine learning web application that predicts loan approval based on applican
 | **Recall** | 96.28% |
 | **AUC** | 99.79% |
 
+### 📈 Visualizations
+
+The project includes comprehensive visualizations showcasing data analysis and model performance:
+
+- **Data Distribution**: Loan status distribution, income patterns, and feature analysis
+- **Correlation Matrix**: Feature relationships and dependencies
+- **Model Performance**: Confusion matrix and ROC curve
+- **Feature Importance**: Key factors influencing loan approval decisions
+- **Model Comparison**: Performance comparison across different algorithms
+- **Web App Mockup**: Visual representation of the user interface
+
+![Data Distribution](results/data_distribution.png)
+*Dataset analysis showing loan approval distribution and key feature patterns*
+
+![Model Performance](results/model_performance.png)
+*Confusion matrix and ROC curve demonstrating 97.49% accuracy*
+
+![Feature Importance](results/feature_importance.png)
+*Key factors influencing loan approval decisions*
+
 ## 🛠️ Installation
 
 1. **Clone the repository**
@@ -64,6 +84,14 @@ Loan-Approval-Prediction/
 ├── models/               # Trained models and preprocessors
 │   ├── best_model.pkl
 │   └── preprocessors.pkl
+├── results/              # Generated visualizations
+│   ├── data_distribution.png
+│   ├── correlation_matrix.png
+│   ├── model_performance.png
+│   ├── feature_importance.png
+│   ├── model_comparison.png
+│   ├── web_app_mockup.png
+│   └── performance_summary.txt
 ├── templates/            # HTML templates
 │   ├── base.html
 │   ├── index.html
